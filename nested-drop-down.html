@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nested-Drop-Down-Menu</title>
+    <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    ul{
+        list-style: none;  /*Remove dots in list */
+    }
+    h1{
+        background-color: orange;
+    }
+    nav{
+        background-color: black;
+        padding: 10px 20px;
+        color: aliceblue;
+    }
+    .menu{
+        display: flex;   /*side by side */
+    }
+    .menu-item ,.sub-menu-item{
+        position: relative;
+        padding: 10px 20px;
+        cursor: pointer;     /*Shows Hand Symbol*/
+    }
+    .menu-item a{
+        text-decoration: none;  /*Remove underline in home */
+        color: aliceblue;
+        
+    }
+    .menu-item:hover, .sub-menu-item:hover{
+        background-color: blue;
+    }
+    body{
+        font-family: 'Times New Roman', Times, serif;
+    }
+    .drop-down{
+        display: none;
+        min-width: 300px;
+        position: absolute;
+        top: 100%;
+        z-index: 1;
+        background-color: blueviolet;
+    }
+    .menu-item:hover .drop-down{
+        display: block;
+    }
+
+
+    .sub-drop-down{
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 200px;
+        display: none;   
+        background-color: brown; 
+    }
+    .sub-menu-item:hover .sub-drop-down{
+        display: block;
+    }
+
+    </style>
+</head>
+<body>
+    <h1>Nested-Drop-Down-Menu</h1>
+    <nav>
+        <ul class="menu">
+            <li class="menu-item"><a href="/">Home</a></li>
+            <li class="menu-item">Categorie
+                <ul class="drop-down">
+                    <li class="sub-menu-item">Mens Wear
+                       <ul class="sub-drop-down">
+                            <li class="sub-menu-item">Shirts</li>
+                            <li class="sub-menu-item">Pants</li>
+                        </ul> 
+                    </li>
+                    <li class="sub-menu-item">Womens Wear
+                        <ul class="sub-drop-down">
+                            <li class="sub-menu-item">Kurtis</li>
+                            <li class="sub-menu-item">Plazzo set</li>
+                        </ul>
+                    </li>
+                    <li class="sub-menu-item">Kids Wear
+                        <ul class="sub-drop-down">
+                            <li class="sub-menu-item">night Wear</li>
+                            <li class="sub-menu-item">Party Wear</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    
+</body>
+</html>
